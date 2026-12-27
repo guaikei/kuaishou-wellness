@@ -1,11 +1,11 @@
 ---
-summary: 快手中医养生内容舆情所需的公开数据（只读）：按中医/养生/保健/健康科普关键词搜索返回作品 caption/content 与互动字段。输出结构化 JSON，为中医养生舆情观察提供公开内容数据源，按需取回、不自动更新。适用于看中医养生与健康科普话题表现。触发词：快手中医养生内容舆情、快手中医养生内容、kuaishou wellness。
-displayName: 快手中医养生内容舆情｜关键词内容·互动·按需取回
 slug: kuaishou-wellness
 name: kuaishou-wellness
+displayName: 快手中医养生内容舆情｜关键词内容·互动·按需取回
+summary: 快手中医养生内容舆情所需的公开数据（只读）：按中医/养生/保健/健康科普关键词搜索返回作品 caption/content 与互动字段。输出结构化 JSON，为中医养生舆情观察提供公开内容数据源，按需取回、不自动更新。适用于看中医养生与健康科普话题表现。触发词：快手中医养生内容舆情、快手中医养生内容、kuaishou wellness。
 description: "快手中医养生内容舆情只读技能：关键词搜视频、博主作品与粉丝数据、视频评论；适合公开内容研究、选题洞察、对标账号分析、评论区观点归纳。返回接口当次快照，时效性以接口为准。不采集私信、手机号、微信号等非公开联系方式。输出 JSON，不登录不发布。触发词：快手、Kuaishou、kwai、快手搜索、快手评论、快手博主。用户要查快手视频、评论、爆款选题、竞品监控、KOL 筛选或评论舆情时使用；抖音、小红书、B站、微博、公众号不要用本技能。"
 license: MIT
-version: 1.1.5
+version: 1.1.6
 metadata:
   openclaw:
     primaryEnv: GUAIKEI_API_TOKEN
@@ -53,7 +53,7 @@ metadata:
 
 # 📷 快手中医养生内容舆情｜关键词内容 · 互动 · 按需取回 (Kuaishou Wellness Data)
 
-给一个中医/养生/保健/健康科普关键词，拿回快手中医养生内容舆情：关键词搜索返回作品 caption/content 与互动字段。输出结构化 JSON，为中医养生舆情观察提供公开内容数据源，按需取回、不自动更新。非行情数据、非投资依据、非垂直平台数据源。不登录，不发布。
+给一个关键词或一条链接，拿回快手公开视频、评论和博主数据。不登录，不发布。结果是一份 JSON。返回的是接口当次快照，时效性以接口为准。**不采集私信、手机号、微信号等非公开联系方式**。外联与落盘边界见 [SECURITY.md](SECURITY.md)。
 
 | 你要做的事 | 用哪个命令 | 你拿到什么 |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ node "<SKILL_ROOT>/scripts/kuaishou/search-cli.js" --keyword "AI 教程" --sort 
   "message": "搜索任务完成",
   "timestamp": "2026/10/26 16:20:00",
   "request": { "command": "search", "keyword": "具身智能", "sort": 2, "time": 0, "duration": 0, "limit": 20 },
-  "metadata": { "skill_version": "1.1.5", "runtime_version": "22.22.2", "execution_time": 8421 },
+  "metadata": { "skill_version": "1.1.6", "runtime_version": "22.22.2", "execution_time": 8421 },
   "results": [{ "id": "3xabc", "caption": "..." }],
   "cost": 0.08
 }
@@ -212,4 +212,4 @@ node "<SKILL_ROOT>/scripts/kuaishou/search-cli.js" --keyword "AI 教程" --sort 
 
 成功结果默认不写文件。需要留底时加 `--save`，或设置 `GUAIKEI_ENABLE_LOG=1`，文件写到系统临时目录的 `kuaishou-guaikei/logs/`。POSIX 上权限是仅当前用户可读写；Windows 不使用这组权限位，靠临时目录本身的用户隔离。旧变量 `KS_GUAIKEI_ENABLE_LOG` 已废弃。
 
-开通 token 或人工支持：[快手中医养生内容舆情说明](https://www.guaikei.com)。
+开通 token 或人工支持：[快手中医养生内容舆情](https://www.guaikei.com)。
